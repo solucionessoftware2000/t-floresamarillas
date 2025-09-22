@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Tamara 🌻 — Día de las Flores Amarillas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    body{
+      margin:0; font-family:Montserrat,sans-serif; background:linear-gradient(#fff8e7,#fff2c6); color:#333;
+      overflow-x:hidden; display:flex; flex-direction:column; min-height:100vh;
+    }
+    header{ text-align:center; padding:1.5rem 1rem 1rem; }
+    h1{ font-family:Pacifico,cursive; font-size:clamp(28px,8vw,60px); margin:.5rem 0; }
+    h1 .name{ color:#e0a800; }
+
+    .card{ flex:1; display:flex; flex-direction:column; justify-content:space-between; align-items:center;
+      background:#fff; margin:1rem auto; padding:1rem; border-radius:20px;
+      width:95%; max-width:960px; box-shadow:0 6px 20px rgba(0,0,0,.1);
+    }
+    .field{ width:100%; min-height:300px; border-radius:20px; overflow:hidden; padding:16px; gap:12px;
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(90px, 1fr)); place-items:end center; }
+
+    .sunflower{ width:100%; max-width:150px; height:auto; }
+    .stalk{ transform-origin:bottom center; }
+    .bloom{ transform-origin:60px 60px; }
+    .petals{ transform-origin:60px 60px; transform-box:view-box; animation:spin 18s linear infinite; will-change:transform; }
+
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    .actions{ margin-top:1rem; display:flex; justify-content:center; flex-wrap:wrap; gap:1rem; }
+    .btn{ appearance:none; border:0; padding:12px 18px; border-radius:999px; cursor:pointer;
+      background:linear-gradient(180deg,#ffdd33,#f6c90e); color:#4b3b00; font-weight:800; letter-spacing:.3px;
+      box-shadow:0 4px 8px rgba(0,0,0,.15); transition:.2s; }
+    .btn:hover{ transform:translateY(-2px); }
+    .btn:active{ transform:translateY(1px); }
+
+    @media(max-width:600px){ .field{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));} }
+    @media(max-width:420px){ h1{font-size:clamp(26px,10vw,44px);} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Para <span class="name">Tamara</span> 🌻</h1>
+    <p>Un pequeño jardín digital lleno de girasoles para ti</p>
+  </header>
+  <main class="card">
+    <div class="field" id="garden"></div>
+    <div class="actions">
+      <button class="btn" id="addMore">Añadir más girasoles</button>
+    </div>
+  </main>
+  <script>
+    function createSunflower(){
+      const ns="http://www.w3.org/2000/svg";
+      const svg=document.createElementNS(ns,"svg");
+      svg.setAttribute("viewBox","0 0 120 220");
+      svg.setAttribute("class","sunflower");
+
+      // tallo
+      const gStalk=document.createElementNS(ns,"g");
+      gStalk.setAttribute("class","stalk");
+      const stem=document.createElementNS(ns,"rect");
+      stem.setAttribute("x",58); stem.setAttribute("y",60);
+      stem.setAttribute("width",4); stem.setAttribute("height",140);
+      stem.setAttribute("fill","#2f8f2f");
+      gStalk.appendChild(stem);
+      const leaf1=document.createElementNS(ns,"path");
+      leaf1.setAttribute("d","M60 120 C 10 110, 10 160, 58 150 Z");
+      leaf1.setAttribute("fill","#4caf50");
+      const leaf2=document.createElementNS(ns,"path");
+      leaf2.setAttribute("d","M60 150 C 110 140, 110 190, 62 185 Z");
+      leaf2.setAttribute("fill","#4caf50");
+      gStalk.append(leaf1,leaf2);
+
+      // flor
+      const gBloom=document.createElementNS(ns,"g");
+      gBloom.setAttribute("class","bloom");
+
+      const petals=document.createElementNS(ns,"g");
+      petals.setAttribute("class","petals");
+      for(let i=0;i<20;i++){
+        const e=document.createElementNS(ns,"ellipse");
+        const ang=i/20*Math.PI*2;
+        const cx=60+Math.cos(ang)*26;
+        const cy=60+Math.sin(ang)*26;
+        e.setAttribute("cx",cx);
+        e.setAttribute("cy",cy);
+        e.setAttribute("rx",12);
+        e.setAttribute("ry",22);
+        e.setAttribute("fill","#f6c90e");
+        e.setAttribute("transform",`rotate(${ang*180/Math.PI+90} ${cx} ${cy})`);
+        petals.appendChild(e);
+      }
+
+      const center=document.createElementNS(ns,"circle");
+      center.setAttribute("cx",60);
+      center.setAttribute("cy",60);
+      center.setAttribute("r",20);
+      center.setAttribute("fill","#5a3216");
+
+      gBloom.append(petals,center);
+      svg.append(gStalk,gBloom);
+      return svg;
+    }
+
+    const garden=document.getElementById("garden");
+    function addRow(n=6){
+      for(let i=0;i<n;i++) garden.appendChild(createSunflower());
+    }
+
+    // inicial
+    addRow(Math.max(6,Math.floor(garden.clientWidth/100)));
+
+    document.getElementById('addMore').addEventListener('click',()=>{
+      addRow(Math.max(3,Math.floor(garden.clientWidth/120)));
+    });
+  </script>
+</body>
+</html>
